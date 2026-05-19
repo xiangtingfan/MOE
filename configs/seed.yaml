@@ -1,0 +1,54 @@
+# SEED LOSO config for sample-level graph-temporal GMoE
+seed: 2026
+device: cuda:0
+output_dir: runs/seed_sample_gmoe_coral
+
+# data
+dataset_name: seed
+data_path: "D:/数据集/SEED/feature_for_net_session{session}_LDS_de"
+session: 1
+num_subjects: 15
+time_window: 5
+overlap: 4
+# Optional legacy setting. If overlap is set, effective stride = time_window - overlap.
+stride: 1
+use_ea: false
+ea_mode: mean_band
+ea_eps: 0.00001
+num_workers: 0
+
+# batch
+use_balanced_sampler: true
+subjects_per_batch: 6
+samples_per_class: 8
+batches_per_epoch: 150
+batch_size: 144
+eval_batch_size: 256
+
+# model
+hidden_dim: 12
+num_layers: 2
+num_experts: 4
+top_k: 2
+heads: 4
+dim_head: 20
+dropout: 0.55
+pool: cls
+lambda_importance: 0.005
+lambda_load: 0.01
+router_noise_std: 0.2
+router_init_scale: 3.0
+moe_expert_type: graph
+moe_layer_scope: final
+ffn_expansion: 2
+ffn_hidden_dim: 128
+moe_residual_scale: 0.5
+classifier_type: mlp
+classifier_hidden_dim: 64
+
+# optimization
+epochs: 30
+lr: 0.00015
+weight_decay: 0.01
+grad_clip: 5.0
+lambda_coral: 10

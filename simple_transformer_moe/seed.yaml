@@ -1,0 +1,45 @@
+# SEED LOSO config for simple Transformer-MoE without CLS/GNN.
+seed: 2026
+device: cuda:0
+output_dir: runs/simple_transformer_moe_seed_h64
+
+# data
+dataset_name: seed
+data_path: "D:/数据集/SEED/feature_for_net_session{session}_LDS_de"
+session: 1
+num_subjects: 15
+time_window: 5
+overlap: 0
+stride: 5
+normalization: subject_minmax
+use_ea: false
+num_workers: 0
+
+# batch
+use_balanced_sampler: true
+subjects_per_batch: 4
+samples_per_class: 4
+batches_per_epoch: 60
+batch_size: 48
+eval_batch_size: 256
+
+# model
+hidden_dim: 64
+num_layers: 2
+num_experts: 4
+top_k: 2
+heads: 4
+dropout: 0.4
+ffn_expansion: 2
+lambda_importance: 0.005
+lambda_load: 0.01
+router_noise_std: 0.2
+router_init_scale: 3.0
+moe_residual_scale: 1.0
+
+# optimization
+epochs: 12
+lr: 0.0002
+weight_decay: 0.01
+grad_clip: 5.0
+lambda_coral: 0.0
